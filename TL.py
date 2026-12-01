@@ -139,10 +139,8 @@ def main():
         model = base_resnet(model_path = m_path, num_classes=num_classes, image_size=args.image_size, pretrained=True, cond=args.intermediate, where=args.where, finetune=args.finetune)
     elif args.model == 'vit':
         model = base_vit(model_path = m_path, num_classes=num_classes, image_size=args.image_size, pretrained=True, cond=args.intermediate, where=args.where, finetune=args.finetune)
-    elif args.model == 'swin':
+    elif args.model == 'swin' or args.model == 'swin_large':
         model = base_swin(model_path = m_path, num_classes=num_classes, image_size=args.image_size, pretrained=True, cond=args.intermediate, inner_dim=args.inner_dim, feature_dim=args.feature_dim, finetune=args.finetune)
-    elif args.model == 'swin_large':
-        model = base_swin(model_path = m_path, num_classes=num_classes, image_size=args.image_size, pretrained=True, cond=args.intermediate, where=args.where, aggregate=args.aggr_type)
     elif args.model == 'convnext':
         model = base_convnext(model_path = m_path, num_classes=num_classes, image_size=args.image_size, pretrained=True, cond=args.intermediate, where=args.where)
     elif args.model == 'mlpmixer':
