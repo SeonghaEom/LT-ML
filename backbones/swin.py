@@ -57,11 +57,13 @@ class InterSwin(nn.Module):
         print("InterSwin")
         self.pre = torch.nn.Sequential(*[model.patch_embed, model.pos_drop])
         self.layers = model.layers
+        # output width of each stage (swin_base: 256, 512, 1024, 1024; swin_large: 384, 768, 1536, 1536)
+        inter_dim = [l.dim if l.downsample is None else l.downsample.reduction.out_features for l in model.layers]
         self.post = post = torch.nn.Sequential(*[
           # model.norm, 
-          nn.LayerNorm(1024),
+          nn.LayerNorm(model.num_features),
           # model.head
-          nn.Linear(1024, num_classes)
+          nn.Linear(model.num_features, num_classes)
           ])
 
         # self.ll1 = nn.Linear(2304, 1, bias=False)
@@ -69,7 +71,7 @@ class InterSwin(nn.Module):
         # self.ll3 = nn.Linear(144, 1, bias=False)
         # self.ll4 = nn.Linear(144, 1, bias=False)
 
-        self.attention = InterAttention(q_dim=144, kv_dim=(256+512+1024+1024), inner_dim=inner_dim, inter_dim=[256, 512, 1024, 1024], feature_dim=feature_dim)
+        self.attention = InterAttention(q_dim=144, kv_dim=sum(inter_dim), inner_dim=inner_dim, inter_dim=inter_dim, feature_dim=feature_dim)
 
         self.finetune= finetune
 
